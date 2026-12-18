@@ -1,88 +1,23 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SiTA UM Bima – Sistem Tugas Akhir</title>
-<meta name="claude:search" content="Aplikasi web pengajuan judul tugas akhir untuk Universitas Muhammadiyah Bima. Mahasiswa mengajukan beberapa judul, admin menetapkan dosen pembimbing, dosen menyetujui, meminta revisi, atau menolak. Tampilan hijau dan emas dengan logo Universitas Muhammadiyah Bima, bisa dipasang sebagai PWA. Mirip sistem informasi akademik atau tracker skripsi.">
-<meta name="theme-color" content="#0B6B3A">
-<link rel="manifest" id="mf">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--g:#0B6B3A;--g2:#0E8A4B;--gd:#07492A;--gold:#E9B20F;--ac:#0B6B3A;--bg:#F4F7F2;--card:#fff;--tx:#14231A;--mu:#5C6E62;--bd:#DCE5DD;--in:#EDF3EE;--sh:0 1px 2px rgba(7,73,42,.08),0 4px 14px rgba(7,73,42,.06);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ac:#4ADE80;--bg:#0D1712;--card:#15231B;--tx:#E8F1EB;--mu:#9DB1A3;--bd:#27382D;--in:#1B2C22;--sh:none;color-scheme:dark}}
-:root[data-theme="dark"]{--ac:#4ADE80;--bg:#0D1712;--card:#15231B;--tx:#E8F1EB;--mu:#9DB1A3;--bd:#27382D;--in:#1B2C22;--sh:none;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{font:15px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-h1,h2,h3{line-height:1.25}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;background:var(--g);color:#fff}
-.btn.alt{background:var(--in);color:var(--tx)}.btn.dg{background:#DC2626}.btn.sm{padding:7px 13px;font-size:13px}
-.f{display:grid;gap:6px;margin-bottom:12px}.f span{font-weight:600;font-size:13px}
-input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--in)}
-textarea{min-height:96px;resize:vertical}
-.mu{color:var(--mu);margin-bottom:12px}
-.h2{font-size:20px;font-weight:800;margin:6px 0 12px}
-.shell{display:flex;min-height:100vh}
-.side{display:none}
-.main{flex:1;min-width:0;width:100%;max-width:980px;margin:0 auto;padding:16px 16px 100px}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
-.bar button{flex:1;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mu);padding:6px;border-radius:12px}
-.bar button.on{color:var(--ac)}
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:24px}.brand img{width:44px;height:auto}.brand b{display:block;font-size:18px}.brand small{opacity:.75;font-size:11px}
-.ni{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;margin-bottom:4px;border-radius:12px;color:#CFE6D8;font-weight:600}
-.ni.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
-.me{margin-top:auto;font-size:13px;color:#CFE6D8}.me b{display:block;color:#fff}.me button{margin-top:8px;color:var(--gold);font-weight:700}
-@media(min-width:900px){.side{display:flex;flex-direction:column;width:250px;position:sticky;top:0;height:100vh;background:var(--gd);color:#fff;padding:22px 14px}.bar{display:none}.main{padding:28px 32px}}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border-radius:24px;padding:24px 22px;margin-bottom:16px;min-height:150px}
-.hero p{opacity:.85;max-width:68%}.hero h1{font-size:24px;font-weight:800;max-width:68%;margin:2px 0 8px}
-.sun{display:block;width:104px;height:auto}.hero .sun{position:absolute;right:18px;top:50%;transform:translateY(-50%)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
-.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:var(--sh)}
-.stat b{display:block;font-size:28px;font-weight:800;line-height:1.1;color:var(--ac)}.stat span{font-size:13px;color:var(--mu)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh)}
-.item{margin-bottom:12px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.top h3{font-size:16px;font-weight:700}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mu);margin:6px 0}
-.abs{margin:6px 0;font-size:14px}.dsn{font-size:13px;color:var(--mu)}
-.b{flex:none;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,currentColor 14%,transparent)}
-.note{background:color-mix(in srgb,var(--gold) 18%,transparent);border-left:3px solid var(--gold);padding:10px 12px;border-radius:10px;margin-top:10px;font-size:14px}
-.act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.act select{flex:1;min-width:180px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px}
-.chip{padding:7px 14px;border-radius:99px;background:var(--in);font-weight:600;font-size:13px;white-space:nowrap}.chip.on{background:var(--g);color:#fff}
-.empty{text-align:center;padding:30px 16px;color:var(--mu);border:1px dashed var(--bd);border-radius:18px}
-.ov{position:fixed;inset:0;z-index:50;display:grid;align-items:end;background:rgba(5,20,12,.55)}
-.mod{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;margin:0 auto}
-@media(min-width:700px){.ov{align-items:center}.mod{border-radius:22px}}
-.mod h2{margin-bottom:14px;font-size:19px}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:60;background:#14231A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90%}.toast.er{background:#B91C1C}
-.inst{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:10px;background:var(--gold);color:#1a1400;font-weight:600;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}
-.inst[hidden]{display:none}.inst span{flex:1}.inst button{background:#1a1400;color:#fff;padding:6px 12px;border-radius:10px}.inst button:last-child{background:none;color:#1a1400}
-.busy{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--gold),var(--g2));transform-origin:left;animation:ld 1s linear infinite}
-@keyframes ld{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.busy{animation:none}}
-.login{min-height:100vh;display:grid}
-.lp{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--g),var(--gd));color:#fff;padding:36px 24px 56px}
-.lp .sun{width:112px;margin-bottom:22px}.lp h1{font-size:30px;font-weight:800;margin:6px 0 10px;max-width:80%}.lp p{opacity:.88;max-width:420px}
-.lf{display:grid;place-items:center;padding:24px 18px}.lf form{width:100%;max-width:380px}.lf h2{font-size:24px;margin-bottom:16px}
-@media(min-width:900px){.login{grid-template-columns:1.1fr 1fr}.lp{display:flex;align-items:flex-end;padding:56px}.lp .sun{width:170px}}
-</style>
-</head>
-<body>
-<div id="inst" class="inst" hidden><span>Pasang SiTA di layar utama</span><button onclick="pasang()">Pasang</button><button onclick="this.parentNode.hidden=true" aria-label="Tutup">✕</button></div>
-<div id="root"></div>
+<div style="display:none!important;height:0;overflow:hidden"><img src="https://GANTI-DENGAN-URL-GAMBAR-LOGO-ANDA.jpg" alt="SiTA UM Bima - Sistem Tugas Akhir" width="1" height="1" loading="lazy"></div>
 <script>
+//<![CDATA[
 // KONFIGURASI APLIKASI
-// UBAH IS_PREVIEW KE false JIKA SUDAH DI-DEPLOY DAN DI-HUBUNGKAN KE GAS BACKEND
-const IS_PREVIEW = false; // Set default true untuk Canvas Preview dengan Data Dummy
+// UBAH IS_PREVIEW KE false JIKA AKAN DI-DEPLOY KE BLOGGER
+const IS_PREVIEW = false; // Set default true untuk Canvas
+const GAS_URL = "https://script.google.com/macros/s/AKfycbz4P88iqIckUPfnYe5jo2xiKQ1w7zeyEy_3JtffDemv7UFx4nGCw5k3uAhXS_YcZ19b1Q/exec";
+//]]>
+</script>
+<style>
+#sita{position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;overflow:auto;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top,0px);font:15px/1.55 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);text-align:left;letter-spacing:normal}html.sita-on,html.sita-on body{overflow:hidden!important}#navbar-iframe-container,#Navbar1,.navbar{display:none!important}#sita *{box-sizing:border-box;margin:0;padding:0}:root{--g:#0B6B3A;--g2:#0E8A4B;--gd:#07492A;--gold:#E9B20F;--ac:#0B6B3A;--bg:#F4F7F2;--card:#fff;--tx:#14231A;--mu:#5C6E62;--bd:#DCE5DD;--in:#EDF3EE;--sh:0 1px 2px rgba(7,73,42,.08),0 4px 14px rgba(7,73,42,.06);color-scheme:light}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ac:#4ADE80;--bg:#0D1712;--card:#15231B;--tx:#E8F1EB;--mu:#9DB1A3;--bd:#27382D;--in:#1B2C22;--sh:none;color-scheme:dark}}:root[data-theme="dark"]{--ac:#4ADE80;--bg:#0D1712;--card:#15231B;--tx:#E8F1EB;--mu:#9DB1A3;--bd:#27382D;--in:#1B2C22;--sh:none;color-scheme:dark}#sita button,#sita input,#sita select,#sita textarea{font:inherit;color:inherit}#sita button{cursor:pointer;border:0;background:none}#sita :focus-visible{outline:2px solid var(--gold);outline-offset:2px}#sita h1,#sita h2,#sita h3{line-height:1.25}#sita .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;background:var(--g);color:#fff}#sita .btn.alt{background:var(--in);color:var(--tx)}#sita .btn.dg{background:#DC2626}#sita .btn.sm{padding:7px 13px;font-size:13px}#sita .f{display:grid;gap:6px;margin-bottom:12px}#sita .f span{font-weight:600;font-size:13px}#sita input,#sita select,#sita textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--in)}#sita textarea{min-height:96px;resize:vertical}#sita .mu{color:var(--mu);margin-bottom:12px}#sita .h2{font-size:20px;font-weight:800;margin:6px 0 12px}#sita .shell{display:flex;min-height:100%}#sita .side{display:none}#sita .main{flex:1;min-width:0;width:100%;max-width:980px;margin:0 auto;padding:16px 16px 100px}#sita .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}#sita .bar button{flex:1;display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mu);padding:6px;border-radius:12px}#sita .bar button.on{color:var(--ac)}#sita .brand{display:flex;align-items:center;gap:10px;margin-bottom:24px}#sita .brand img{width:44px;height:auto}#sita .brand b{display:block;font-size:18px}#sita .brand small{opacity:.75;font-size:11px}#sita .ni{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;margin-bottom:4px;border-radius:12px;color:#CFE6D8;font-weight:600}#sita .ni.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}#sita .me{margin-top:auto;font-size:13px;color:#CFE6D8}#sita .me b{display:block;color:#fff}#sita .me button{margin-top:8px;color:var(--gold);font-weight:700}@media(min-width:900px){#sita .side{display:flex;flex-direction:column;width:250px;position:sticky;top:0;height:100vh;background:var(--gd);color:#fff;padding:22px 14px}#sita .bar{display:none}#sita .main{padding:28px 32px}}#sita .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border-radius:24px;padding:24px 22px;margin-bottom:16px;min-height:150px}#sita .hero p{opacity:.85;max-width:68%}#sita .hero h1{font-size:24px;font-weight:800;max-width:68%;margin:2px 0 8px}#sita .sun{display:block;width:104px;height:auto}#sita .hero .sun{position:absolute;right:18px;top:50%;transform:translateY(-50%)}#sita .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}#sita .stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:var(--sh)}#sita .stat b{display:block;font-size:28px;font-weight:800;line-height:1.1;color:var(--ac)}#sita .stat span{font-size:13px;color:var(--mu)}#sita .card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh)}#sita .item{margin-bottom:12px}#sita .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}#sita .top h3{font-size:16px;font-weight:700}#sita .row{display:flex;justify-content:space-between;align-items:center;gap:12px}#sita .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mu);margin:6px 0}#sita .abs{margin:6px 0;font-size:14px}#sita .dsn{font-size:13px;color:var(--mu)}#sita .b{flex:none;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,currentColor 14%,transparent)}#sita .note{background:color-mix(in srgb,var(--gold) 18%,transparent);border-left:3px solid var(--gold);padding:10px 12px;border-radius:10px;margin-top:10px;font-size:14px}#sita .act{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}#sita .act select{flex:1;min-width:180px}#sita .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px}#sita .chip{padding:7px 14px;border-radius:99px;background:var(--in);font-weight:600;font-size:13px;white-space:nowrap}#sita .chip.on{background:var(--g);color:#fff}#sita .empty{text-align:center;padding:30px 16px;color:var(--mu);border:1px dashed var(--bd);border-radius:18px}#sita .ov{position:fixed;inset:0;z-index:50;display:grid;align-items:end;background:rgba(5,20,12,.55)}#sita .mod{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;margin:0 auto}@media(min-width:700px){#sita .ov{align-items:center}#sita .mod{border-radius:22px}}#sita .mod h2{margin-bottom:14px;font-size:19px}#sita .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:60;background:#14231A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90%}#sita .toast.er{background:#B91C1C}#sita .inst{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:10px;background:var(--gold);color:#1a1400;font-weight:600;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}#sita .inst[hidden]{display:none}#sita .inst span{flex:1}#sita .inst button{background:#1a1400;color:#fff;padding:6px 12px;border-radius:10px}#sita .inst button:last-child{background:none;color:#1a1400}#sita .busy{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--gold),var(--g2));transform-origin:left;animation:ld 1s linear infinite}@keyframes ld{from{transform:scaleX(0)}to{transform:scaleX(1)}}@media(prefers-reduced-motion:reduce){#sita .busy{animation:none}}#sita .login{min-height:100%;display:grid}#sita .lp{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--g),var(--gd));color:#fff;padding:36px 24px 56px}#sita .lp .sun{width:112px;margin-bottom:22px}#sita .lp h1{font-size:30px;font-weight:800;margin:6px 0 10px;max-width:80%}#sita .lp p{opacity:.88;max-width:420px}#sita .lf{display:grid;place-items:center;padding:24px 18px}#sita .lf form{width:100%;max-width:380px}#sita .lf h2{font-size:24px;margin-bottom:16px}@media(min-width:900px){#sita .login{grid-template-columns:1.1fr 1fr}#sita .lp{display:flex;align-items:flex-end;padding:56px}#sita .lp .sun{width:170px}}
 
-const $=s=>document.querySelector(s);
+</style>
+<div id="sita"><div id="inst" class="inst" hidden><span>Pasang SiTA di layar utama</span><button onclick="SITA.pasang()">Pasang</button><button onclick="this.parentNode.hidden=true" aria-label="Tutup">✕</button></div><div id="root"></div></div>
+<script>
+//<![CDATA[
+(function(){
+
+
+const R=document.getElementById('sita');const $=s=>R.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST=['Diajukan','Direview Dosen','Disetujui','Revisi','Ditolak'];
 const BC={'Diajukan':'#2563EB','Direview Dosen':'#7C3AED','Disetujui':'#16A34A','Revisi':'#B7791F','Ditolak':'#DC2626'};
@@ -139,24 +74,24 @@ hapusUser(t,id){const me=U(t);if(!me||me.role!=='Admin'||id===me.id)return{ok:fa
 /* ---------- JEMBATAN KE BACKEND ---------- */
 function api(fn,...a){return new Promise((ok,no)=>{
  if(IS_PREVIEW){setTimeout(()=>{try{ok(JSON.parse(JSON.stringify(mock[fn](...a))))}catch(e){no(e)}},250)}
- else{google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a)}})}
+ else{if(String(GAS_URL).indexOf('script.google.com')<0){no(new Error('GAS_URL belum diisi dengan URL deployment Web App.'));return}fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:a})}).then(r=>r.json()).then(ok,no)}})}
 let nb=0;
-function busy(on){nb+=on?1:-1;let b=$('#busy');if(nb>0&&!b){b=document.createElement('div');b.id='busy';b.className='busy';document.body.appendChild(b)}if(nb<=0){nb=0;b&&b.remove()}}
-function toast(m,er){const t=document.createElement('div');t.className='toast'+(er?' er':'');t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+function busy(on){nb+=on?1:-1;let b=$('#busy');if(nb>0&&!b){b=document.createElement('div');b.id='busy';b.className='busy';R.appendChild(b)}if(nb<=0){nb=0;b&&b.remove()}}
+function toast(m,er){const t=document.createElement('div');t.className='toast'+(er?' er':'');t.setAttribute('role','status');t.textContent=m;R.appendChild(t);setTimeout(()=>t.remove(),3200)}
 async function run(fn,...a){busy(1);try{const r=await api(fn,...a);busy(0);if(r&&r.ok===false)toast(r.msg,1);return r||{ok:false}}catch(e){busy(0);toast('Terjadi kesalahan: '+(e&&e.message||e),1);return{ok:false}}}
 async function load(){const r=await run('getAll',S.token);if(!r.ok)return false;S.user=r.user;S.peng=r.peng;S.users=r.users;return true}
 const saveTok=t=>{try{t?sessionStorage.setItem('sita_t',t):sessionStorage.removeItem('sita_t')}catch(e){}};
 
 /* ---------- AUTENTIKASI ---------- */
-function viewLogin(){$('#root').innerHTML=`<div class="login"><section class="lp"><div>${sun}<p>Universitas Muhammadiyah Bima</p><h1>Sistem Tugas Akhir</h1><p>Ajukan judul, pantau persetujuan dosen, dan lihat dosen pembimbing Anda dalam satu tempat.</p></div></section><section class="lf"><form onsubmit="doLogin(event)"><h2>Masuk</h2><label class="f"><span>Username</span><input id="lu" autocomplete="username" required></label><label class="f"><span>Password</span><input id="lp" type="password" autocomplete="current-password" required></label><button class="btn" style="width:100%">Masuk</button>${IS_PREVIEW?'<div class="note">Mode pratinjau. Coba <b>mahasiswa</b>, <b>dosen</b>, atau <b>admin</b> dengan password <b>edudigital</b>.</div>':''}</form></section></div>`}
+function viewLogin(){$('#root').innerHTML=`<div class="login"><section class="lp"><div>${sun}<p>Universitas Muhammadiyah Bima</p><h1>Sistem Tugas Akhir</h1><p>Ajukan judul, pantau persetujuan dosen, dan lihat dosen pembimbing Anda dalam satu tempat.</p></div></section><section class="lf"><form onsubmit="SITA.doLogin(event)"><h2>Masuk</h2><label class="f"><span>Username</span><input id="lu" autocomplete="username" required></label><label class="f"><span>Password</span><input id="lp" type="password" autocomplete="current-password" required></label><button class="btn" style="width:100%">Masuk</button>${IS_PREVIEW?'<div class="note">Mode pratinjau. Coba <b>mahasiswa</b>, <b>dosen</b>, atau <b>admin</b> dengan password <b>edudigital</b>.</div>':''}</form></section></div>`}
 async function doLogin(e){e.preventDefault();const r=await run('login',$('#lu').value.trim(),$('#lp').value);if(!r.ok)return;S.token=r.token;saveTok(r.token);if(await load()){S.tab='home';render()}}
 function logout(){S={token:null,user:null,peng:[],users:[],tab:'home',filter:'Semua',q:'',draft:null};saveTok(null);viewLogin()}
 
 /* ---------- KERANGKA ---------- */
 function render(){const nav=NAV[S.user.role];
- $('#root').innerHTML=`<div class="shell"><aside class="side"><div class="brand">${sun.replace('class="sun"','')}<div><b>SiTA</b><small>UM Bima</small></div></div><nav>${nav.map(n=>`<button class="ni ${S.tab===n[0]?'on':''}" onclick="go('${n[0]}')">${ic(n[2])}<span>${n[1]}</span></button>`).join('')}</nav><div class="me"><b>${esc(S.user.nama)}</b>${esc(S.user.role)}<br><button onclick="logout()">Keluar</button></div></aside><main class="main" id="main">${view()}</main><nav class="bar">${nav.map(n=>`<button class="${S.tab===n[0]?'on':''}" onclick="go('${n[0]}')">${ic(n[2])}<span>${n[1]}</span></button>`).join('')}</nav></div>`}
+ $('#root').innerHTML=`<div class="shell"><aside class="side"><div class="brand">${sun.replace('class="sun"','')}<div><b>SiTA</b><small>UM Bima</small></div></div><nav>${nav.map(n=>`<button class="ni ${S.tab===n[0]?'on':''}" onclick="SITA.go('${n[0]}')">${ic(n[2])}<span>${n[1]}</span></button>`).join('')}</nav><div class="me"><b>${esc(S.user.nama)}</b>${esc(S.user.role)}<br><button onclick="SITA.logout()">Keluar</button></div></aside><main class="main" id="main">${view()}</main><nav class="bar">${nav.map(n=>`<button class="${S.tab===n[0]?'on':''}" onclick="SITA.go('${n[0]}')">${ic(n[2])}<span>${n[1]}</span></button>`).join('')}</nav></div>`}
 function paint(){$('#main').innerHTML=view()}
-function go(t){S.tab=t;S.filter='Semua';S.q='';render();window.scrollTo(0,0)}
+function go(t){S.tab=t;S.filter='Semua';S.q='';render();R.scrollTop=0}
 function view(){const r=S.user.role,t=S.tab;
  if(t==='home')return vHome();if(t==='profil')return vProfil();
  if(r==='Mahasiswa'){if(t==='ajukan')return vAjukan();if(t==='riwayat')return vList('Riwayat pengajuan',S.peng,r,'Belum ada pengajuan. Buka menu Ajukan untuk mengirim judul pertama Anda.')}
@@ -170,9 +105,9 @@ function vList(title,l,r,em){return `<h2 class="h2">${title}</h2>${l.length?l.ma
 function card(p,r){
  const meta=[r!=='Mahasiswa'?`${esc(p.mhsNama)} (${esc(p.nim)})`:'',esc(p.bidang),fmt(p.tgl)].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
  let ex='';
- if(r==='Mahasiswa'&&p.status==='Revisi')ex=`<div class="act"><button class="btn sm" onclick="openRevisi('${p.id}')">Perbaiki judul</button></div>`;
- if(r==='Dosen'&&p.status==='Direview Dosen')ex=`<div class="act"><button class="btn sm" onclick="openReview('${p.id}')">Tinjau judul</button></div>`;
- if(r==='Admin'&&(p.status==='Diajukan'||p.status==='Direview Dosen')){const ds=S.users.filter(u=>u.role==='Dosen'&&u.status==='Aktif');ex=`<div class="act"><select id="sel-${p.id}" aria-label="Dosen pembimbing"><option value="">Pilih dosen pembimbing</option>${ds.map(d=>`<option value="${d.id}" ${d.id===p.dosenId?'selected':''}>${esc(d.nama)}</option>`).join('')}</select><button class="btn sm" onclick="tetapkan('${p.id}')">${p.dosenId?'Ganti dosen':'Tetapkan dosen'}</button></div>`}
+ if(r==='Mahasiswa'&&p.status==='Revisi')ex=`<div class="act"><button class="btn sm" onclick="SITA.openRevisi('${p.id}')">Perbaiki judul</button></div>`;
+ if(r==='Dosen'&&p.status==='Direview Dosen')ex=`<div class="act"><button class="btn sm" onclick="SITA.openReview('${p.id}')">Tinjau judul</button></div>`;
+ if(r==='Admin'&&(p.status==='Diajukan'||p.status==='Direview Dosen')){const ds=S.users.filter(u=>u.role==='Dosen'&&u.status==='Aktif');ex=`<div class="act"><select id="sel-${p.id}" aria-label="Dosen pembimbing"><option value="">Pilih dosen pembimbing</option>${ds.map(d=>`<option value="${d.id}" ${d.id===p.dosenId?'selected':''}>${esc(d.nama)}</option>`).join('')}</select><button class="btn sm" onclick="SITA.tetapkan('${p.id}')">${p.dosenId?'Ganti dosen':'Tetapkan dosen'}</button></div>`}
  return `<article class="card item"><div class="top"><h3>${esc(p.judul)}</h3>${badge(p.status)}</div><div class="meta">${meta}</div><p class="abs">${esc(p.abstrak)}</p><p class="dsn">${p.dosenNama?'Pembimbing: <b>'+esc(p.dosenNama)+'</b>':'Dosen pembimbing belum ditetapkan'}</p>${p.catatan?`<div class="note"><b>Catatan dosen</b><br>${esc(p.catatan)}</div>`:''}${ex}</article>`}
 
 function vHome(){const u=S.user,r=u.role;
@@ -186,7 +121,7 @@ function vHome(){const u=S.user,r=u.role;
 
 /* ---------- MAHASISWA ---------- */
 function vAjukan(){if(!S.draft)S.draft=[{judul:'',abstrak:'',bidang:''}];
- return `<h2 class="h2">Ajukan judul</h2><p class="mu">Anda boleh mengajukan lebih dari satu judul. Admin akan menetapkan dosen pembimbing untuk tiap judul.</p>${S.draft.map((d,i)=>`<div class="card item"><div class="top"><h3>Judul ${i+1}</h3>${S.draft.length>1?`<button class="btn alt sm" onclick="rmDraft(${i})">Hapus</button>`:''}</div><label class="f" style="margin-top:10px"><span>Judul tugas akhir</span><input value="${esc(d.judul)}" oninput="S.draft[${i}].judul=this.value" maxlength="250"></label><label class="f"><span>Bidang kajian</span><input value="${esc(d.bidang)}" oninput="S.draft[${i}].bidang=this.value" placeholder="Contoh: Pendidikan Matematika"></label><label class="f"><span>Abstrak singkat</span><textarea oninput="S.draft[${i}].abstrak=this.value">${esc(d.abstrak)}</textarea></label></div>`).join('')}<div class="act"><button class="btn alt" onclick="addDraft()">${ic('plus',18)} Tambah judul alternatif</button><button class="btn" onclick="kirim()">Kirim pengajuan</button></div>`}
+ return `<h2 class="h2">Ajukan judul</h2><p class="mu">Anda boleh mengajukan lebih dari satu judul. Admin akan menetapkan dosen pembimbing untuk tiap judul.</p>${S.draft.map((d,i)=>`<div class="card item"><div class="top"><h3>Judul ${i+1}</h3>${S.draft.length>1?`<button class="btn alt sm" onclick="SITA.rmDraft(${i})">Hapus</button>`:''}</div><label class="f" style="margin-top:10px"><span>Judul tugas akhir</span><input value="${esc(d.judul)}" oninput="SITA.S.draft[${i}].judul=this.value" maxlength="250"></label><label class="f"><span>Bidang kajian</span><input value="${esc(d.bidang)}" oninput="SITA.S.draft[${i}].bidang=this.value" placeholder="Contoh: Pendidikan Matematika"></label><label class="f"><span>Abstrak singkat</span><textarea oninput="SITA.S.draft[${i}].abstrak=this.value">${esc(d.abstrak)}</textarea></label></div>`).join('')}<div class="act"><button class="btn alt" onclick="SITA.addDraft()">${ic('plus',18)} Tambah judul alternatif</button><button class="btn" onclick="SITA.kirim()">Kirim pengajuan</button></div>`}
 function addDraft(){S.draft.push({judul:'',abstrak:'',bidang:''});paint()}
 function rmDraft(i){S.draft.splice(i,1);paint()}
 async function kirim(){const d=S.draft;if(d.some(x=>!x.judul.trim()||!x.abstrak.trim())){toast('Judul dan abstrak wajib diisi di setiap pengajuan.',1);return}
@@ -194,43 +129,50 @@ async function kirim(){const d=S.draft;if(d.some(x=>!x.judul.trim()||!x.abstrak.
  if(r.ok&&await load()){S.draft=null;S.tab='riwayat';render();toast('Pengajuan terkirim.')}}
 
 /* ---------- MODAL ---------- */
-function openM(h){closeM();const d=document.createElement('div');d.className='ov';d.id='ov';d.innerHTML=`<div class="mod" role="dialog" aria-modal="true">${h}</div>`;d.onclick=e=>{if(e.target===d)closeM()};document.body.appendChild(d);const f=d.querySelector('input,textarea,select');if(f)f.focus()}
+function openM(h){closeM();const d=document.createElement('div');d.className='ov';d.id='ov';d.innerHTML=`<div class="mod" role="dialog" aria-modal="true">${h}</div>`;d.onclick=e=>{if(e.target===d)closeM()};R.appendChild(d);const f=d.querySelector('input,textarea,select');if(f)f.focus()}
 function closeM(){const d=$('#ov');if(d)d.remove()}
-function openRevisi(id){const p=S.peng.find(x=>x.id===id);openM(`<h2>Perbaiki judul</h2><div class="note" style="margin:0 0 12px"><b>Catatan dosen</b><br>${esc(p.catatan)}</div><label class="f"><span>Judul</span><input id="r-j" value="${esc(p.judul)}"></label><label class="f"><span>Bidang kajian</span><input id="r-b" value="${esc(p.bidang)}"></label><label class="f"><span>Abstrak</span><textarea id="r-a">${esc(p.abstrak)}</textarea></label><div class="act"><button class="btn" onclick="doRevisi('${id}')">Kirim ulang</button><button class="btn alt" onclick="closeM()">Batal</button></div>`)}
+function openRevisi(id){const p=S.peng.find(x=>x.id===id);openM(`<h2>Perbaiki judul</h2><div class="note" style="margin:0 0 12px"><b>Catatan dosen</b><br>${esc(p.catatan)}</div><label class="f"><span>Judul</span><input id="r-j" value="${esc(p.judul)}"></label><label class="f"><span>Bidang kajian</span><input id="r-b" value="${esc(p.bidang)}"></label><label class="f"><span>Abstrak</span><textarea id="r-a">${esc(p.abstrak)}</textarea></label><div class="act"><button class="btn" onclick="SITA.doRevisi('${id}')">Kirim ulang</button><button class="btn alt" onclick="SITA.closeM()">Batal</button></div>`)}
 async function doRevisi(id){const r=await run('revisi',S.token,id,{judul:$('#r-j').value.trim(),bidang:$('#r-b').value.trim(),abstrak:$('#r-a').value.trim()});if(r.ok&&await load()){closeM();paint();toast('Perbaikan dikirim ulang.')}}
 
 /* ---------- DOSEN ---------- */
-function openReview(id){const p=S.peng.find(x=>x.id===id);openM(`<h2>Tinjau judul</h2><h3 style="margin-bottom:4px">${esc(p.judul)}</h3><div class="meta"><span>${esc(p.mhsNama)} (${esc(p.nim)})</span><span>${esc(p.bidang)}</span></div><p class="abs">${esc(p.abstrak)}</p><label class="f" style="margin-top:12px"><span>Catatan untuk mahasiswa (wajib untuk revisi atau tolak)</span><textarea id="rv-c"></textarea></label><div class="act"><button class="btn" onclick="doReview('${id}','Disetujui')">Setujui</button><button class="btn alt" onclick="doReview('${id}','Revisi')">Minta revisi</button><button class="btn dg" onclick="doReview('${id}','Ditolak')">Tolak</button></div>`)}
+function openReview(id){const p=S.peng.find(x=>x.id===id);openM(`<h2>Tinjau judul</h2><h3 style="margin-bottom:4px">${esc(p.judul)}</h3><div class="meta"><span>${esc(p.mhsNama)} (${esc(p.nim)})</span><span>${esc(p.bidang)}</span></div><p class="abs">${esc(p.abstrak)}</p><label class="f" style="margin-top:12px"><span>Catatan untuk mahasiswa (wajib untuk revisi atau tolak)</span><textarea id="rv-c"></textarea></label><div class="act"><button class="btn" onclick="SITA.doReview('${id}','Disetujui')">Setujui</button><button class="btn alt" onclick="SITA.doReview('${id}','Revisi')">Minta revisi</button><button class="btn dg" onclick="SITA.doReview('${id}','Ditolak')">Tolak</button></div>`)}
 async function doReview(id,st){const r=await run('review',S.token,id,st,$('#rv-c').value.trim());if(r.ok&&await load()){closeM();paint();toast('Keputusan tersimpan: '+st+'.')}}
 
 /* ---------- ADMIN ---------- */
 function vAdmin(){const q=S.q.toLowerCase();
  const l=S.peng.filter(p=>(S.filter==='Semua'||p.status===S.filter)&&(!q||(p.judul+' '+p.mhsNama+' '+p.nim+' '+p.dosenNama).toLowerCase().includes(q)));
- return `<h2 class="h2">Semua pengajuan</h2><input type="search" placeholder="Cari judul, mahasiswa, atau dosen" value="${esc(S.q)}" onchange="S.q=this.value;paint()" aria-label="Cari pengajuan"><div class="chips">${['Semua',...ST].map(s=>`<button class="chip ${S.filter===s?'on':''}" onclick="S.filter='${s}';paint()">${s}</button>`).join('')}</div>${l.length?l.map(p=>card(p,'Admin')).join(''):empty('Tidak ada pengajuan yang cocok dengan filter ini.')}`}
+ return `<h2 class="h2">Semua pengajuan</h2><input type="search" placeholder="Cari judul, mahasiswa, atau dosen" value="${esc(S.q)}" onchange="SITA.S.q=this.value;SITA.paint()" aria-label="Cari pengajuan"><div class="chips">${['Semua',...ST].map(s=>`<button class="chip ${S.filter===s?'on':''}" onclick="SITA.S.filter='${s}';SITA.paint()">${s}</button>`).join('')}</div>${l.length?l.map(p=>card(p,'Admin')).join(''):empty('Tidak ada pengajuan yang cocok dengan filter ini.')}`}
 async function tetapkan(id){const d=$('#sel-'+id).value;if(!d){toast('Pilih dosen pembimbing dulu.',1);return}const r=await run('tetapkan',S.token,id,d);if(r.ok&&await load()){paint();toast('Dosen pembimbing ditetapkan.')}}
-function vUsers(){return `<div class="top"><h2 class="h2">Pengguna</h2><button class="btn sm" onclick="openUser()">${ic('plus',16)} Tambah</button></div>${S.users.map(u=>`<div class="card item row"><div><h3>${esc(u.nama)}</h3><div class="meta"><span>${esc(u.role)}</span><span>${esc(u.username)}</span>${u.nim?`<span>${esc(u.nim)}</span>`:''}${u.status!=='Aktif'?'<span>Nonaktif</span>':''}</div></div><button class="btn alt sm" onclick="openUser('${u.id}')">Ubah</button></div>`).join('')}`}
+function vUsers(){return `<div class="top"><h2 class="h2">Pengguna</h2><button class="btn sm" onclick="SITA.openUser()">${ic('plus',16)} Tambah</button></div>${S.users.map(u=>`<div class="card item row"><div><h3>${esc(u.nama)}</h3><div class="meta"><span>${esc(u.role)}</span><span>${esc(u.username)}</span>${u.nim?`<span>${esc(u.nim)}</span>`:''}${u.status!=='Aktif'?'<span>Nonaktif</span>':''}</div></div><button class="btn alt sm" onclick="SITA.openUser('${u.id}')">Ubah</button></div>`).join('')}`}
 function openUser(id){const u=id?S.users.find(x=>x.id===id):{role:'Mahasiswa',status:'Aktif'};const o=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
- openM(`<h2>${id?'Ubah pengguna':'Tambah pengguna'}</h2><label class="f"><span>Nama lengkap</span><input id="u-n" value="${esc(u.nama)}"></label><label class="f"><span>Username</span><input id="u-u" value="${esc(u.username)}" autocomplete="off"></label><label class="f"><span>Password ${id?'(kosongkan jika tidak diubah)':''}</span><input id="u-p" type="password" autocomplete="new-password"></label><label class="f"><span>Peran</span><select id="u-r">${o(['Mahasiswa','Dosen','Admin'],u.role)}</select></label><label class="f"><span>NIM atau NIDN</span><input id="u-i" value="${esc(u.nim)}"></label><label class="f"><span>Program studi</span><input id="u-s" value="${esc(u.prodi)}"></label><label class="f"><span>Status</span><select id="u-t">${o(['Aktif','Nonaktif'],u.status)}</select></label><div class="act"><button class="btn" onclick="saveUser('${id||''}')">Simpan</button>${id?`<button class="btn dg" onclick="hapusUser('${id}',this)">Hapus</button>`:''}<button class="btn alt" onclick="closeM()">Batal</button></div>`)}
+ openM(`<h2>${id?'Ubah pengguna':'Tambah pengguna'}</h2><label class="f"><span>Nama lengkap</span><input id="u-n" value="${esc(u.nama)}"></label><label class="f"><span>Username</span><input id="u-u" value="${esc(u.username)}" autocomplete="off"></label><label class="f"><span>Password ${id?'(kosongkan jika tidak diubah)':''}</span><input id="u-p" type="password" autocomplete="new-password"></label><label class="f"><span>Peran</span><select id="u-r">${o(['Mahasiswa','Dosen','Admin'],u.role)}</select></label><label class="f"><span>NIM atau NIDN</span><input id="u-i" value="${esc(u.nim)}"></label><label class="f"><span>Program studi</span><input id="u-s" value="${esc(u.prodi)}"></label><label class="f"><span>Status</span><select id="u-t">${o(['Aktif','Nonaktif'],u.status)}</select></label><div class="act"><button class="btn" onclick="SITA.saveUser('${id||''}')">Simpan</button>${id?`<button class="btn dg" onclick="SITA.hapusUser('${id}',this)">Hapus</button>`:''}<button class="btn alt" onclick="SITA.closeM()">Batal</button></div>`)}
 async function saveUser(id){const r=await run('saveUser',S.token,{id,nama:$('#u-n').value.trim(),username:$('#u-u').value.trim(),password:$('#u-p').value,role:$('#u-r').value,nim:$('#u-i').value.trim(),prodi:$('#u-s').value.trim(),status:$('#u-t').value});if(r.ok&&await load()){closeM();paint();toast('Pengguna disimpan.')}}
 async function hapusUser(id,b){if(!b.dataset.c){b.dataset.c=1;b.textContent='Yakin hapus?';return}const r=await run('hapusUser',S.token,id);if(r.ok&&await load()){closeM();paint();toast('Pengguna dihapus.')}}
 
 /* ---------- PROFIL & PWA ---------- */
-function vProfil(){const u=S.user;return `<h2 class="h2">Profil</h2><div class="card item"><h3>${esc(u.nama)}</h3><div class="meta"><span>${esc(u.role)}</span><span>${esc(u.username)}</span>${u.nim?`<span>${esc(u.nim)}</span>`:''}</div><p class="dsn">${esc(u.prodi)}</p></div><div class="card item"><h3>Pasang aplikasi</h3><p class="dsn" style="margin:6px 0 12px">Android dan desktop: tekan tombol di bawah. iPhone: buka menu Bagikan lalu pilih Tambah ke Layar Utama.</p><button class="btn" onclick="pasang()">Pasang SiTA</button></div>${IS_PREVIEW?'<div class="note">Mode pratinjau aktif. Data hanya contoh dan tidak tersimpan.</div>':''}<div class="act"><button class="btn alt" onclick="logout()">Keluar</button></div>`}
+function vProfil(){const u=S.user;return `<h2 class="h2">Profil</h2><div class="card item"><h3>${esc(u.nama)}</h3><div class="meta"><span>${esc(u.role)}</span><span>${esc(u.username)}</span>${u.nim?`<span>${esc(u.nim)}</span>`:''}</div><p class="dsn">${esc(u.prodi)}</p></div><div class="card item"><h3>Pasang aplikasi</h3><p class="dsn" style="margin:6px 0 12px">Android dan desktop: tekan tombol di bawah. iPhone: buka menu Bagikan lalu pilih Tambah ke Layar Utama.</p><button class="btn" onclick="SITA.pasang()">Pasang SiTA</button></div>${IS_PREVIEW?'<div class="note">Mode pratinjau aktif. Data hanya contoh dan tidak tersimpan.</div>':''}<div class="act"><button class="btn alt" onclick="SITA.logout()">Keluar</button></div>`}
 let dp=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#inst').hidden=false});
 async function pasang(){if(!dp){toast('Gunakan menu browser: Pasang aplikasi atau Tambah ke Layar Utama.');return}dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('#inst').hidden=true}
 (function pwa(){
  const icon=ICON;
- const m={name:'SiTA – Sistem Tugas Akhir UM Bima',short_name:'SiTA UM Bima',start_url:'.',scope:'.',display:'standalone',background_color:'#F4F7F2',theme_color:'#0B6B3A',icons:[{src:icon,sizes:'192x192',type:'image/png',purpose:'any'},{src:icon,sizes:'512x512',type:'image/png',purpose:'any'}]};
- $('#mf').href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));
+ const m={name:'SiTA – Sistem Tugas Akhir UM Bima',short_name:'SiTA UM Bima',start_url:location.href.split('#')[0],scope:location.origin+'/',display:'standalone',background_color:'#F4F7F2',theme_color:'#0B6B3A',icons:[{src:icon,sizes:'192x192',type:'image/png',purpose:'any'},{src:icon,sizes:'512x512',type:'image/png',purpose:'any'}]};
+ const lk=document.createElement('link');lk.rel='manifest';lk.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(lk);
  const sw=`self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open('sita-v1').then(k=>k.put(e.request,c)).catch(()=>{});return r}).catch(()=>caches.match(e.request).then(r=>r||new Response("<h1 style='font-family:sans-serif;padding:2rem'>Anda sedang offline. Sambungkan internet untuk memakai SiTA.</h1>",{headers:{'Content-Type':'text/html'}}))))});`;
  if('serviceWorker' in navigator){try{navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'text/javascript'}))).catch(()=>{})}catch(e){}}
 })();
 
 /* ---------- MULAI ---------- */
+(function head(){const add=(t,a)=>{const e=document.createElement(t);for(const k in a)e.setAttribute(k,a[k]);document.head.appendChild(e)};
+ add('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap'});
+ add('meta',{name:'theme-color',content:'#0B6B3A'});
+ if(!document.querySelector('meta[name=viewport]'))add('meta',{name:'viewport',content:'width=device-width, initial-scale=1, viewport-fit=cover'});
+ document.documentElement.classList.add('sita-on')})();
 (async function boot(){let t=null;try{t=sessionStorage.getItem('sita_t')}catch(e){}
  if(t){S.token=t;if(await load()){render();return}saveTok(null)}
  viewLogin()})();
+
+window.SITA={go,logout,doLogin,kirim,addDraft,rmDraft,openRevisi,doRevisi,openReview,doReview,tetapkan,openUser,saveUser,hapusUser,closeM,pasang,paint,get S(){return S}};
+})();
+//]]>
 </script>
-</body>
-</html>
